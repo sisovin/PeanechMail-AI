@@ -147,7 +147,7 @@ const SmartScheduler: React.FC<SmartSchedulerProps> = ({
   };
 
   return (
-    <Card className="w-full max-w-4xl bg-background border-border">
+    <Card className="w-full max-w-7xl bg-background border-border">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>

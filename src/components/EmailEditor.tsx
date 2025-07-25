@@ -124,7 +124,7 @@ const EmailEditor = ({
   };
 
   return (
-    <Card className="w-full max-w-4xl mx-auto bg-background border-border shadow-lg">
+    <Card className="w-full max-w-7xl mx-auto bg-background border-border shadow-lg">
       <CardHeader>
         <div className="flex justify-between items-center">
           <div>

@@ -26,7 +26,7 @@ import { Progress } from "./ui/progress";
 import { useState as useEmailEditorState } from "react";
 
 // Mock EmailEditor component since the actual one is not available
-const EmailEditor = ({ initialContent = "", onChange = () => {} }) => {
+const EmailEditor = ({ initialContent = "", onChange = (_: any) => {} }) => {
   const [content, setContent] = useState(initialContent);
 
   const handleChange = (e) => {
@@ -82,12 +82,29 @@ const EmailEditor = ({ initialContent = "", onChange = () => {} }) => {
 };
 
 // Mock SmartScheduler component
+
+interface Schedule {
+  startDate: Date;
+  sendTime: string;
+  timezone: string;
+  useAiOptimization: boolean;
+}
+
 const SmartScheduler = ({
-  initialSchedule = {},
-  onChange = () => {},
+  initialSchedule = {
+    startDate: new Date(),
+    sendTime: "09:00",
+    timezone: "UTC",
+    useAiOptimization: true,
+  },
+  onChange = (_: any) => {},
   recipients = [],
+}: {
+  initialSchedule?: Schedule;
+  onChange?: (schedule: Schedule) => void;
+  recipients?: any[];
 }) => {
-  const [schedule, setSchedule] = useState(initialSchedule);
+  const [schedule, setSchedule] = useState<Schedule>(initialSchedule);
 
   const handleChange = (field, value) => {
     const updatedSchedule = {
@@ -131,6 +148,7 @@ const SmartScheduler = ({
         <Label htmlFor="timezone">Timezone</Label>
         <select
           id="timezone"
+          aria-label="Timezone"
           className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
           value={schedule.timezone}
           onChange={(e) => handleChange("timezone", e.target.value)}
@@ -149,6 +167,7 @@ const SmartScheduler = ({
           checked={schedule.useAiOptimization}
           onChange={(e) => handleChange("useAiOptimization", e.target.checked)}
           className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+          title="Use AI to optimize sending times"
         />
         <Label htmlFor="ai-optimization" className="text-sm font-medium">
           Use AI to optimize sending times based on recipient behavior
